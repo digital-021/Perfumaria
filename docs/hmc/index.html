@@ -1122,7 +1122,7 @@ function filtrar(){
     !(ESCONDER_IMPORTADOS && p.linha==="importado") &&
     !(ESCONDER_FRASCOS && p.linha==="brand") &&
     !(MINI_SO_FOCO && p.linha==="mini" && !p.arabe && !p.top && !p.foto && !p.texto && !(p.at || p.unico)) && !!(p.at || p.unico) &&
-    (state.linha==="todos" ? !["cosm","pasta","kit","spray","beleza"].includes(p.linha) : (state.linha==="miniar" ? p.linha==="mini" && p.arabe : state.linha==="mini" ? p.linha==="mini" && !p.arabe : p.linha===state.linha)) &&
+    (state.linha==="todos" ? !["cosm","pasta","kit","spray","beleza"].includes(p.linha) : (state.linha==="miniar" ? p.linha==="mini" && p.arabe : state.linha==="mini" ? p.linha==="mini" && !p.arabe : (p.linha===state.linha || (state.linha==="cosm" && p.splash)))) &&
     (state.fam==="Todas" || p.familias.includes(state.fam)) &&
     (!state.rap || p.ocasiao.includes(state.rap)) &&
     (!state.pub || p.publico===state.pub || (p.publico==="Compartilhável" && state.pub!=="Compartilhável")) &&
